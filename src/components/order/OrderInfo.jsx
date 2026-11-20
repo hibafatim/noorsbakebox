@@ -1,4 +1,9 @@
 function OrderInfo() {
+  const quantity = 5;
+  const price = 450;
+  const delivery = 100;
+  const total = price * quantity + delivery;
+
   return (
     <section
       id="order"
@@ -47,30 +52,51 @@ function OrderInfo() {
               marginBottom: "0.4rem",
             }}
           >
-            Want Your Bake Box Fresh & Warm?
+            Sample Order Summary
           </h2>
-          <p style={{ color: "#6b5b53", fontSize: "0.95rem", maxWidth: "560px", lineHeight: "1.5" }}>
-            Reserve your favorite brownies, nankhatai, or cinnamon rolls ahead of time and skip the queue at our bazaar stall.
+          <p
+            style={{
+              color: "#6b5b53",
+              fontSize: "0.95rem",
+              lineHeight: "1.6",
+            }}
+          >
+            Fudge Brownies: <strong>Rs {price}</strong> ×{" "}
+            <strong>{quantity}</strong> + Rs {delivery} delivery
           </p>
         </div>
 
         <div
           style={{
             backgroundColor: "#ffffff",
-            padding: "1.25rem 1.5rem",
+            padding: "1.25rem 1.75rem",
             borderRadius: "12px",
             border: "1px solid #f0e2d8",
             minWidth: "240px",
+            textAlign: "right",
           }}
         >
-          <div style={{ fontSize: "0.85rem", color: "#7a665e", marginBottom: "0.25rem" }}>
-            WhatsApp / Call to Order:
+          <div
+            style={{
+              fontSize: "0.85rem",
+              color: "#7a665e",
+              marginBottom: "0.25rem",
+            }}
+          >
+            Order Total
           </div>
-          <div style={{ fontSize: "1.15rem", fontWeight: "bold", color: "#7a1c1c", marginBottom: "0.6rem" }}>
-            0300-1234567
+          <div
+            style={{
+              fontSize: "1.45rem",
+              fontWeight: "bold",
+              color: "#7a1c1c",
+              marginBottom: "0.4rem",
+            }}
+          >
+            Rs {total}
           </div>
           <div style={{ fontSize: "0.82rem", color: "#6b5b53" }}>
-            Cash & EasyPaisa / JazzCash accepted at stall
+            WhatsApp: 0300-1234567
           </div>
         </div>
       </div>
