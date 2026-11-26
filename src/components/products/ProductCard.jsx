@@ -1,8 +1,6 @@
-import Badge from "../common/Badge";
+import Badge from "./Badge";
 
-function NankhataiCard() {
-  const price = 250;
-
+function ProductCard({ name, price, description, badge }) {
   return (
     <div
       style={{
@@ -15,12 +13,12 @@ function NankhataiCard() {
         minWidth: "250px",
       }}
     >
-      <Badge text="Fresh Batch" color="#7c4a03" bgColor="#fef3c7" />
+      {badge && <Badge text={badge} />}
       <h3 style={{ fontSize: "1.25rem", color: "#3e1c1c", marginBottom: "0.5rem" }}>
-        Classic Nankhatai
+        {name}
       </h3>
       <p style={{ fontSize: "0.9rem", color: "#6b5b53", marginBottom: "1rem", lineHeight: "1.5" }}>
-        Melt-in-your-mouth cardamom shortbread biscuits baked with pure desi ghee.
+        {description}
       </p>
       <div style={{ fontSize: "1.15rem", fontWeight: "bold", color: "#7a1c1c" }}>
         Rs. {price}
@@ -29,4 +27,4 @@ function NankhataiCard() {
   );
 }
 
-export default NankhataiCard;
+export default ProductCard;

@@ -1,7 +1,10 @@
-import Avatar from "../common/Avatar";
-import Rating from "../common/Rating";
+function ReviewCard({ name, comment }) {
+  const initials = name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
 
-function ReviewCard({ initials, bgColor, name, comment }) {
   return (
     <div
       style={{
@@ -18,23 +21,36 @@ function ReviewCard({ initials, bgColor, name, comment }) {
         style={{
           display: "flex",
           alignItems: "center",
-          gap: "0.9rem",
+          gap: "0.85rem",
           marginBottom: "0.9rem",
         }}
       >
-        <Avatar initials={initials} bgColor={bgColor} />
+        <div
+          style={{
+            width: "42px",
+            height: "42px",
+            borderRadius: "50%",
+            backgroundColor: "#6e1b1b",
+            color: "#fff8f0",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontWeight: "bold",
+            fontSize: "0.95rem",
+          }}
+        >
+          {initials}
+        </div>
         <div>
-          <h3 style={{ fontSize: "1.05rem", color: "#3e1c1c", margin: 0 }}>
-            {name}
-          </h3>
-          <Rating />
+          <div style={{ fontWeight: "bold", color: "#3e1c1c" }}>{name}</div>
+          <div style={{ color: "#d4a359", fontSize: "0.9rem" }}>★★★★★</div>
         </div>
       </div>
       <p
         style={{
-          fontSize: "0.92rem",
           color: "#6b5b53",
-          lineHeight: "1.6",
+          fontSize: "0.92rem",
+          lineHeight: "1.55",
           margin: 0,
         }}
       >

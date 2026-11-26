@@ -1,6 +1,4 @@
-import BrownieCard from "../products/BrownieCard";
-import NankhataiCard from "../products/NankhataiCard";
-import RollCard from "../products/RollCard";
+import ProductCard from "./ProductCard";
 
 function ProductSection() {
   return (
@@ -42,9 +40,24 @@ function ProductSection() {
           justifyContent: "center",
         }}
       >
-        <BrownieCard />
-        <NankhataiCard />
-        <RollCard />
+        <ProductCard
+          badge="Bestseller"
+          name="Fudge Brownie"
+          price={450}
+          description="Rich dark chocolate brownie with a crackly top and gooey center."
+        />
+        <ProductCard
+          badge="Fresh Batch"
+          name="Classic Nankhatai"
+          price={250}
+          description="Melt-in-your-mouth cardamom shortbread biscuits baked with pure desi ghee."
+        />
+        <ProductCard
+          badge="Chef's Special"
+          name="Cinnamon Roll"
+          price={300}
+          description="Soft brioche swirl layered with brown sugar, cinnamon, and vanilla glaze."
+        />
       </div>
     </section>
   );

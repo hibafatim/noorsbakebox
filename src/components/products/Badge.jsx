@@ -1,10 +1,10 @@
-function Badge({ text = "Bestseller", color = "#7a1c1c", bgColor = "#fde8e8" }) {
+function Badge({ text }) {
   return (
     <span
       style={{
         display: "inline-block",
-        backgroundColor: bgColor,
-        color: color,
+        backgroundColor: "#fde8e8",
+        color: "#7a1c1c",
         fontSize: "0.75rem",
         fontWeight: "600",
         padding: "0.25rem 0.75rem",
