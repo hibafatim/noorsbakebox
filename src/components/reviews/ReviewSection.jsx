@@ -1,4 +1,13 @@
+import ReviewCard from "./ReviewCard";
+import { reviews } from "../../data/reviews.js";
+
 function ReviewSection() {
+  let total = 0;
+  for (let i = 0; i < reviews.length; i++) {
+    total += reviews[i].rating;
+  }
+  const average = reviews.length > 0 ? (total / reviews.length).toFixed(1) : 0;
+
   return (
     <section
       id="reviews"
@@ -23,97 +32,57 @@ function ReviewSection() {
         style={{
           textAlign: "center",
           color: "#7a665e",
-          marginBottom: "2rem",
+          marginBottom: "0.75rem",
           fontSize: "0.95rem",
         }}
       >
         Sweet words from our regular visitors
       </p>
 
-      <div
-        style={{
-          display: "flex",
-          gap: "1.5rem",
-          flexWrap: "wrap",
-          justifyContent: "center",
-        }}
-      >
-        <div
+      {reviews.length === 0 ? (
+        <p
           style={{
-            backgroundColor: "#ffffff",
-            borderRadius: "14px",
-            padding: "1.5rem",
-            border: "1px solid #f0e2d8",
-            boxShadow: "0 4px 12px rgba(62, 12, 12, 0.06)",
-            flex: "1",
-            minWidth: "280px",
+            textAlign: "center",
+            color: "#6b5b53",
+            fontSize: "1rem",
+            marginTop: "1.5rem",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", marginBottom: "0.9rem" }}>
-            <div
-              style={{
-                width: "42px",
-                height: "42px",
-                borderRadius: "50%",
-                backgroundColor: "#6e1b1b",
-                color: "#fff8f0",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontWeight: "bold",
-                fontSize: "0.95rem",
-              }}
-            >
-              AK
-            </div>
-            <div>
-              <div style={{ fontWeight: "bold", color: "#3e1c1c" }}>Ayesha Khan</div>
-              <div style={{ color: "#d4a359", fontSize: "0.9rem" }}>★★★★★</div>
-            </div>
-          </div>
-          <p style={{ color: "#6b5b53", fontSize: "0.92rem", lineHeight: "1.55", margin: 0 }}>
-            "The fudge brownies are unreal! Warm, rich, and not overly sweet. Ordered a box for family tea and everyone loved them."
+          No reviews yet. Be the first!
+        </p>
+      ) : (
+        <>
+          <p
+            style={{
+              textAlign: "center",
+              fontWeight: "bold",
+              color: "#7a1c1c",
+              fontSize: "1.05rem",
+              marginBottom: "2rem",
+            }}
+          >
+            Average rating: {average}
           </p>
-        </div>
 
-        <div
-          style={{
-            backgroundColor: "#ffffff",
-            borderRadius: "14px",
-            padding: "1.5rem",
-            border: "1px solid #f0e2d8",
-            boxShadow: "0 4px 12px rgba(62, 12, 12, 0.06)",
-            flex: "1",
-            minWidth: "280px",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", marginBottom: "0.9rem" }}>
-            <div
-              style={{
-                width: "42px",
-                height: "42px",
-                borderRadius: "50%",
-                backgroundColor: "#9c4a1a",
-                color: "#fff8f0",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontWeight: "bold",
-                fontSize: "0.95rem",
-              }}
-            >
-              ZR
-            </div>
-            <div>
-              <div style={{ fontWeight: "bold", color: "#3e1c1c" }}>Zainab Raza</div>
-              <div style={{ color: "#d4a359", fontSize: "0.9rem" }}>★★★★★</div>
-            </div>
+          <div
+            style={{
+              display: "flex",
+              gap: "1.5rem",
+              flexWrap: "wrap",
+              justifyContent: "center",
+            }}
+          >
+            {reviews.map((review) => (
+              <ReviewCard
+                key={review.id}
+                name={review.name}
+                rating={review.rating}
+                comment={review.comment}
+              />
+            ))}
           </div>
-          <p style={{ color: "#6b5b53", fontSize: "0.92rem", lineHeight: "1.55", margin: 0 }}>
-            "Classic nankhatai tastes just like homemade bakery biscuits. Fresh, crumbly, and packed with cardamom aroma."
-          </p>
-        </div>
-      </div>
+        </>
+      )}
     </section>
   );
 }

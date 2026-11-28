@@ -1,9 +1,5 @@
-function ReviewCard({ name, comment }) {
-  const initials = name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
+function ReviewCard({ name, rating, comment }) {
+  const initial = name ? name[0].toUpperCase() : "?";
 
   return (
     <div
@@ -13,8 +9,7 @@ function ReviewCard({ name, comment }) {
         padding: "1.5rem",
         border: "1px solid #f0e2d8",
         boxShadow: "0 4px 12px rgba(62, 12, 12, 0.06)",
-        flex: "1",
-        minWidth: "280px",
+        flex: "0 1 260px",
       }}
     >
       <div
@@ -39,11 +34,13 @@ function ReviewCard({ name, comment }) {
             fontSize: "0.95rem",
           }}
         >
-          {initials}
+          {initial}
         </div>
         <div>
           <div style={{ fontWeight: "bold", color: "#3e1c1c" }}>{name}</div>
-          <div style={{ color: "#d4a359", fontSize: "0.9rem" }}>★★★★★</div>
+          <div style={{ color: "#d4a359", fontSize: "1rem", letterSpacing: "1px" }}>
+            {"★".repeat(rating)}
+          </div>
         </div>
       </div>
       <p
