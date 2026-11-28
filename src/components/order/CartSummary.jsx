@@ -87,4 +87,30 @@ function CartSummary() {
               }}
             >
               <span>Delivery</span>
-              <span style={{ fontWeight:
+              <span style={{ fontWeight: "700" }}>
+                {delivery === 0 ? "Free" : `Rs ${delivery}`}
+              </span>
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                paddingTop: "0.9rem",
+                fontSize: "1.1rem",
+                fontWeight: "800",
+                color: "#6e1b1b",
+              }}
+            >
+              <span>Total</span>
+              <span>Rs {total}</span>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export default CartSummary;
