@@ -5,7 +5,8 @@ function ProductSection({
   totalCount = 0,
   search = "",
   onSearchChange,
-  cartIds = [],
+  cart = {},
+  onSetQty,
   onToggleCart,
 }) {
   return (
@@ -34,14 +35,19 @@ function ProductSection({
         <p>No products match</p>
       ) : (
         <div className="product-grid">
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              inCart={cartIds.includes(product.id)}
-              onToggleCart={() => onToggleCart(product.id)}
-            />
-          ))}
+          {products.map((product) => {
+            const qty = cart[product.id] || 0;
+            return (
+              <ProductCard
+                key={product.id}
+                product={product}
+                qty={qty}
+                onDecrease={() => onSetQty(product.id, qty - 1)}
+                onIncrease={() => onSetQty(product.id, qty + 1)}
+                onToggleCart={() => onToggleCart(product.id)}
+              />
+            );
+          })}
         </div>
       )}
     </section>

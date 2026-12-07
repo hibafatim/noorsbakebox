@@ -1,8 +1,18 @@
 function CartSummary({ cartItems = [], onRemove, onClearCart }) {
-  const total = cartItems.reduce((sum, item) => sum + Number(item.price || 0), 0);
+  const total = cartItems.reduce(
+    (sum, item) => sum + Number(item.price || 0) * item.qty,
+    0
+  );
 
   return (
-    <section style={{ marginTop: "24px", padding: "16px", border: "1px solid #d9b9b0", borderRadius: "12px" }}>
+    <section
+      style={{
+        marginTop: "24px",
+        padding: "16px",
+        border: "1px solid #d9b9b0",
+        borderRadius: "12px",
+      }}
+    >
       <h2>Your Cart</h2>
 
       {cartItems.length === 0 ? (
@@ -13,7 +23,8 @@ function CartSummary({ cartItems = [], onRemove, onClearCart }) {
             {cartItems.map((item) => (
               <li key={item.id} style={{ marginBottom: "8px" }}>
                 <span>
-                  {item.name || item.title} — Rs. {item.price}{" "}
+                  {item.name || item.title} × {item.qty} — Rs.{" "}
+                  {Number(item.price || 0) * item.qty}{" "}
                 </span>
                 <button className="chip" onClick={() => onRemove(item.id)}>
                   Remove
