@@ -1,56 +1,49 @@
 import ProductCard from "./ProductCard";
-import { products } from "../../data/products.js";
 
-function ProductSection() {
+function ProductSection({
+  products = [],
+  totalCount = 0,
+  search = "",
+  onSearchChange,
+  cartIds = [],
+  onToggleCart,
+}) {
   return (
-    <section
-      id="menu"
-      style={{
-        maxWidth: "1100px",
-        margin: "3rem auto",
-        padding: "0 2rem",
-      }}
-    >
-      <h2
-        style={{
-          fontFamily: "Georgia, 'Times New Roman', serif",
-          fontSize: "1.85rem",
-          color: "#4a1212",
-          marginBottom: "0.4rem",
-          textAlign: "center",
-        }}
-      >
-        Our Signature Bakes
-      </h2>
-      <p
-        style={{
-          textAlign: "center",
-          color: "#7a665e",
-          marginBottom: "2rem",
-          fontSize: "0.95rem",
-        }}
-      >
-        Handcrafted in small batches every morning
-      </p>
+    <section>
+      <h2>Our Menu</h2>
 
-      <div
-        style={{
-          display: "flex",
-          gap: "1.5rem",
-          flexWrap: "wrap",
-          justifyContent: "center",
-        }}
-      >
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            name={product.name}
-            price={product.price}
-            inStock={product.inStock}
-            left={product.left}
-          />
-        ))}
+      <div style={{ marginBottom: "12px" }}>
+        <input
+          type="text"
+          placeholder="Search treats..."
+          value={search}
+          onChange={(e) => onSearchChange(e.target.value)}
+          style={{
+            padding: "8px 12px",
+            borderRadius: "8px",
+            border: "1px solid #d9b9b0",
+            width: "260px",
+          }}
+        />
+        <span style={{ marginLeft: "12px" }}>
+          Showing {products.length} of {totalCount}
+        </span>
       </div>
+
+      {products.length === 0 ? (
+        <p>No products match</p>
+      ) : (
+        <div className="product-grid">
+          {products.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              inCart={cartIds.includes(product.id)}
+              onToggleCart={() => onToggleCart(product.id)}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
