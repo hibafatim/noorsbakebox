@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./App.css";
-import products from "./data/products";
+import { products } from "./data/products";
 import ShopHeader from "./components/layout/ShopHeader";
 import ProductSection from "./components/products/ProductSection";
 import ReviewSection from "./components/reviews/ReviewSection";
