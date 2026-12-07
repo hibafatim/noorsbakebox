@@ -1,12 +1,11 @@
 import { useState } from "react";
 
-function ProductCard({ product, qty = 0, onDecrease, onIncrease, onToggleCart }) {
+function ProductCard({ product, qty = 0, onDecrease, onIncrease }) {
   const [liked, setLiked] = useState(false);
 
   if (!product) return null;
 
   const title = product.name || product.title;
-  const inCart = qty > 0;
 
   return (
     <div className="product-card">
@@ -22,7 +21,7 @@ function ProductCard({ product, qty = 0, onDecrease, onIncrease, onToggleCart })
       {product.description && <p>{product.description}</p>}
       <p>Rs. {product.price}</p>
 
-      <div style={{ marginBottom: "8px" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
         <button
           className={liked ? "chip on" : "chip"}
           onClick={() => setLiked(!liked)}
@@ -33,13 +32,9 @@ function ProductCard({ product, qty = 0, onDecrease, onIncrease, onToggleCart })
         <button onClick={onDecrease} disabled={qty === 0}>
           -
         </button>
-        <span style={{ margin: "0 8px" }}>{qty}</span>
+        <span>{qty}</span>
         <button onClick={onIncrease}>+</button>
       </div>
-
-      <button className={inCart ? "chip on" : ""} onClick={onToggleCart}>
-        {inCart ? "Remove" : "Add"}
-      </button>
     </div>
   );
 }
