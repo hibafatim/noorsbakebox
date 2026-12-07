@@ -10,6 +10,14 @@ function ProductCard({ product, qty = 0, onDecrease, onIncrease, onToggleCart })
 
   return (
     <div className="product-card">
+      {product.image && (
+        <img
+          src={product.image}
+          alt={title}
+          className="product-image"
+        />
+      )}
+
       <h3>{title}</h3>
       {product.description && <p>{product.description}</p>}
       <p>Rs. {product.price}</p>
