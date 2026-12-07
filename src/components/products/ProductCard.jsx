@@ -1,104 +1,48 @@
-function ProductCard({ name, price, inStock, left }) {
+import ProductCard from "./ProductCard";
+
+function ProductSection({
+  products,
+  totalCount,
+  search,
+  onSearchChange,
+  cartIds,
+  onToggleCart,
+}) {
   return (
-    <div
-      style={{
-        backgroundColor: "#ffffff",
-        borderRadius: "14px",
-        padding: "1.5rem",
-        border: "1px solid #f0e2d8",
-        boxShadow: "0 4px 12px rgba(62, 12, 12, 0.06)",
-        flex: "0 1 280px",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-      }}
-    >
-      <div>
-        <div style={{ minHeight: "30px", marginBottom: "0.5rem" }}>
-          {!inStock && (
-            <span
-              style={{
-                display: "inline-block",
-                backgroundColor: "#e5e7eb",
-                color: "#374151",
-                fontSize: "0.75rem",
-                fontWeight: "600",
-                padding: "0.25rem 0.75rem",
-                borderRadius: "999px",
-                letterSpacing: "0.4px",
-              }}
-            >
-              Sold out
-            </span>
-          )}
+    <section>
+      <h2>Our Menu</h2>
 
-          {inStock && left < 5 && (
-            <span
-              style={{
-                display: "inline-block",
-                backgroundColor: "#fef3c7",
-                color: "#92400e",
-                fontSize: "0.75rem",
-                fontWeight: "600",
-                padding: "0.25rem 0.75rem",
-                borderRadius: "999px",
-                letterSpacing: "0.4px",
-              }}
-            >
-              Only {left} left!
-            </span>
-          )}
-        </div>
-
-        <h3 style={{ fontSize: "1.25rem", color: "#3e1c1c", marginBottom: "0.5rem" }}>
-          {name}
-        </h3>
-        <div
-          style={{
-            fontSize: "1.15rem",
-            fontWeight: "bold",
-            color: "#7a1c1c",
-            marginBottom: "1.25rem",
-          }}
-        >
-          Rs. {price}
-        </div>
+      {/* Controlled search input */}
+      <div style={{ marginBottom: "12px" }}>
+        <input
+          type="text"
+          placeholder="Search treats..."
+          value={search}
+          onChange={(e) => onSearchChange(e.target.value)}
+          style={{ padding: "8px 12px", borderRadius: "8px", border: "1px solid #d9b9b0", width: "260px" }}
+        />
+        <span style={{ marginLeft: "12px" }}>
+          Showing {products.length} of {totalCount}
+        </span>
       </div>
 
-      {inStock ? (
-        <button
-          style={{
-            backgroundColor: "#6e1b1b",
-            color: "#fff8f0",
-            border: "none",
-            borderRadius: "8px",
-            padding: "0.65rem 1rem",
-            fontWeight: "600",
-            cursor: "pointer",
-            width: "100%",
-          }}
-        >
-          Add to box
-        </button>
+      {/* Filtered list or empty message */}
+      {products.length === 0 ? (
+        <p>No products match</p>
       ) : (
-        <button
-          disabled
-          style={{
-            backgroundColor: "#e5e7eb",
-            color: "#6b7280",
-            border: "none",
-            borderRadius: "8px",
-            padding: "0.65rem 1rem",
-            fontWeight: "600",
-            cursor: "not-allowed",
-            width: "100%",
-          }}
-        >
-          Unavailable
-        </button>
+        <div className="product-grid">
+          {products.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              inCart={cartIds.includes(product.id)}
+              onToggleCart={() => onToggleCart(product.id)}
+            />
+          ))}
+        </div>
       )}
-    </div>
+    </section>
   );
 }
 
-export default ProductCard;
+export default ProductSection;
