@@ -1,48 +1,37 @@
-import ProductCard from "./ProductCard";
+import { useState } from "react";
 
-function ProductSection({
-  products,
-  totalCount,
-  search,
-  onSearchChange,
-  cartIds,
-  onToggleCart,
-}) {
+function ProductCard({ product, inCart, onToggleCart }) {
+  const [liked, setLiked] = useState(false);
+  const [qty, setQty] = useState(1);
+
+  if (!product) return null;
+
+  const title = product.name || product.title;
+
   return (
-    <section>
-      <h2>Our Menu</h2>
+    <div className="product-card">
+      <h3>{title}</h3>
+      {product.description && <p>{product.description}</p>}
+      <p>Rs. {product.price}</p>
 
-      {/* Controlled search input */}
-      <div style={{ marginBottom: "12px" }}>
-        <input
-          type="text"
-          placeholder="Search treats..."
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
-          style={{ padding: "8px 12px", borderRadius: "8px", border: "1px solid #d9b9b0", width: "260px" }}
-        />
-        <span style={{ marginLeft: "12px" }}>
-          Showing {products.length} of {totalCount}
-        </span>
+      <div style={{ marginBottom: "8px" }}>
+        <button
+          className={liked ? "chip on" : "chip"}
+          onClick={() => setLiked(!liked)}
+        >
+          {liked ? "♥ Liked" : "♡ Like"}
+        </button>
+
+        <button onClick={() => setQty(qty > 1 ? qty - 1 : 1)}>-</button>
+        <span style={{ margin: "0 8px" }}>{qty}</span>
+        <button onClick={() => setQty(qty + 1)}>+</button>
       </div>
 
-      {/* Filtered list or empty message */}
-      {products.length === 0 ? (
-        <p>No products match</p>
-      ) : (
-        <div className="product-grid">
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              inCart={cartIds.includes(product.id)}
-              onToggleCart={() => onToggleCart(product.id)}
-            />
-          ))}
-        </div>
-      )}
-    </section>
+      <button className={inCart ? "chip on" : ""} onClick={onToggleCart}>
+        {inCart ? "Remove" : "Add"}
+      </button>
+    </div>
   );
 }
 
-export default ProductSection;
+export default ProductCard;
